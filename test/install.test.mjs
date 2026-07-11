@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
 import {
 	existsSync,
 	mkdtempSync,
@@ -10,18 +9,18 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
+import { installTemplates } from "../dist/install.js";
 
-test("wizard installs, overwrites and ignores generated files in Git", () => {
+const templatesRoot = resolve("templates");
+const allTools = ["claude", "codex", "cursor"];
+
+test("install installs, overwrites and ignores generated files in Git", () => {
 	const target = mkdtempSync(join(tmpdir(), "kav-cli-"));
 	try {
-		const result = spawnSync(process.execPath, [resolve("dist/kav.js")], {
-			cwd: target,
-			encoding: "utf8",
-			input: "\n\n",
-		});
+		const first = installTemplates(templatesRoot, target, allTools);
+		assert.equal(first.copied, 38);
+		assert.equal(first.updated, 0);
 
-		assert.equal(result.status, 0, result.stderr);
-		assert.match(result.stdout, /38 arquivos copiados; 0 atualizados/);
 		for (const name of [
 			"kav-code-review",
 			"kav-code-audit",
@@ -59,19 +58,40 @@ test("wizard installs, overwrites and ignores generated files in Git", () => {
 			assert.match(gitignore, new RegExp(entry.replaceAll("/", "\\/")));
 		}
 
-		const installedPrompt = join(target, ".kav", "prompts", "kav-code-review.md");
+		const installedPrompt = join(
+			target,
+			".kav",
+			"prompts",
+			"kav-code-review.md",
+		);
 		writeFileSync(installedPrompt, "conteúdo local que deve ser substituído");
 
-		const secondRun = spawnSync(process.execPath, [resolve("dist/kav.js")], {
-			cwd: target,
-			encoding: "utf8",
-			input: "\n\n",
-		});
-		assert.match(secondRun.stdout, /0 arquivos copiados; 37 atualizados/);
+		const second = installTemplates(templatesRoot, target, allTools);
+		assert.equal(second.copied, 0);
+		assert.equal(second.updated, 37);
 		assert.notEqual(
 			readFileSync(installedPrompt, "utf8"),
 			"conteúdo local que deve ser substituído",
 		);
+	} finally {
+		rmSync(target, { recursive: true, force: true });
+	}
+});
+
+test("install only copies templates for the selected tools", () => {
+	const target = mkdtempSync(join(tmpdir(), "kav-cli-"));
+	try {
+		installTemplates(templatesRoot, target, ["claude"]);
+
+		assert.ok(
+			existsSync(join(target, ".claude", "commands", "kav-code-review.md")),
+		);
+		assert.ok(
+			existsSync(join(target, ".kav", "prompts", "kav-code-review.md")),
+		);
+		assert.ok(!existsSync(join(target, ".cursor")));
+		assert.ok(!existsSync(join(target, ".agents", "skills")));
+		assert.ok(!existsSync(join(target, ".codex")));
 	} finally {
 		rmSync(target, { recursive: true, force: true });
 	}

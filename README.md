@@ -23,9 +23,11 @@ kav --help
 kav --version
 ```
 
-O instalador apresenta as opções disponíveis, pede o diretório de destino e
-usa o diretório atual como padrão. Pressione Enter para aceitar a opção e o
-destino sugeridos.
+O instalador é um wizard com três telas: escolha o que instalar (setas +
+Enter), escolha em quais ferramentas instalar — Claude Code, Codex e/ou
+Cursor (setas navegam, espaço marca, `a` marca todas, ao menos uma é
+obrigatória) e, por fim, o diretório de destino (usa o diretório atual como
+padrão; Enter aceita o sugerido).
 
 ## Conteúdo a ser instalado
 
@@ -49,8 +51,11 @@ ou `.codex/agents/` depois da instalação.
 
 Os prompts canônicos ficam em [templates/prompts/](templates/prompts/). Claude
 e Cursor recebem commands; Codex recebe skills com invocação implícita
-desativada. Arquivos gerenciados existentes são substituídos sem confirmação.
-Ao final, o CLI informa quantos arquivos foram copiados e quantos atualizados.
+desativada. Só são copiados os arquivos das ferramentas marcadas na segunda
+tela do wizard; os prompts/agents canônicos do `kav` (`.kav/prompts`,
+`.kav/agents`) são sempre instalados. Arquivos gerenciados existentes são
+substituídos sem confirmação. Ao final, o CLI informa quantos arquivos foram
+copiados e quantos atualizados.
 
 O CLI também adiciona ao `.gitignore` do projeto somente as pastas que ele
 gerencia, preservando outras configurações de Claude, Cursor e Codex.
