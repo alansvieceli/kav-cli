@@ -1,0 +1,6 @@
+interface:
+  display_name: "Security Review"
+  short_description: "Revisão manual de segurança"
+  default_prompt: "Use $kav-security-review para iniciar explicitamente uma revisão de segurança."
+policy:
+  allow_implicit_invocation: false

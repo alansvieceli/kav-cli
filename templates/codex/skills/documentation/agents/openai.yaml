@@ -1,6 +1,0 @@
-interface:
-  display_name: "Documentation"
-  short_description: "Documentação manual baseada no código"
-  default_prompt: "Use $documentation para atualizar explicitamente a documentação."
-policy:
-  allow_implicit_invocation: false

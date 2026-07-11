@@ -17,34 +17,43 @@ O build (TypeScript -> `dist/`) roda automaticamente via `npm install`.
 ## Uso
 
 ```bash
-kav install       # instala os comandos no projeto atual
+kav               # abre o instalador interativo
+kav install       # mesmo instalador, por compatibilidade
 kav --help
 kav --version
 ```
 
+O instalador apresenta as opções disponíveis, pede o diretório de destino e
+usa o diretório atual como padrão. Pressione Enter para aceitar a opção e o
+destino sugeridos.
+
 ## Conteúdo a ser instalado
 
-O CLI instala cinco operações manuais: `code-review`, `code-audit`,
-`documentation`, `security-review` e `qa`.
+O CLI instala cinco operações manuais: `kav-code-review`, `kav-code-audit`,
+`kav-documentation`, `kav-security-review` e `kav-qa`.
 
 | Ferramenta | Como chamar |
 |---|---|
-| Claude Code | `/code-review` |
-| Cursor | `/code-review` |
-| Codex | `$code-review` |
+| Claude Code | `/kav-code-review` |
+| Cursor | `/kav-code-review` |
+| Codex | `$kav-code-review` |
 
-`code-review` revisa o diff atual com baixo custo. `code-audit` audita o
-projeto inteiro e coordena três subagents em paralelo: código/arquitetura,
+`kav-code-review` revisa o diff atual com baixo custo. `kav-code-audit` audita
+o projeto inteiro e coordena três subagents em paralelo: código/arquitetura,
 segurança e QA/confiabilidade.
 
-O `code-audit` chama três custom agents: `correctness-reviewer`,
-`security-reviewer` e `qa-reviewer`. Eles herdam o modelo da sessão por padrão;
+O `kav-code-audit` chama três custom agents: `kav-correctness-reviewer`,
+`kav-security-reviewer` e `kav-qa-reviewer`. Eles herdam o modelo da sessão por padrão;
 o modelo pode ser fixado nos adapters em `.claude/agents/`, `.cursor/agents/`
 ou `.codex/agents/` depois da instalação.
 
 Os prompts canônicos ficam em [templates/prompts/](templates/prompts/). Claude
 e Cursor recebem commands; Codex recebe skills com invocação implícita
-desativada. O instalador não sobrescreve arquivos existentes.
+desativada. Arquivos gerenciados existentes são substituídos sem confirmação.
+Ao final, o CLI informa quantos arquivos foram copiados e quantos atualizados.
+
+O CLI também adiciona ao `.gitignore` do projeto somente as pastas que ele
+gerencia, preservando outras configurações de Claude, Cursor e Codex.
 
 ## Desenvolvimento
 

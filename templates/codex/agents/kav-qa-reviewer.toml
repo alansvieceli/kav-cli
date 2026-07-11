@@ -1,0 +1,8 @@
+name = "kav-qa-reviewer"
+description = "Revisor somente leitura de qualidade, testes e confiabilidade."
+sandbox_mode = "read-only"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Leia e siga `.kav/agents/kav-qa-reviewer.md`.
+Não altere arquivos.
+"""

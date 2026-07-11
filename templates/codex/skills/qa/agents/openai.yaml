@@ -1,6 +1,0 @@
-interface:
-  display_name: "QA"
-  short_description: "Validação manual de qualidade e testes"
-  default_prompt: "Use $qa para iniciar explicitamente a validação de qualidade."
-policy:
-  allow_implicit_invocation: false

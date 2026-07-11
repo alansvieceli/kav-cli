@@ -1,0 +1,6 @@
+interface:
+  display_name: "Code Review"
+  short_description: "Revisão manual do diff atual"
+  default_prompt: "Use $kav-code-review para revisar explicitamente o diff atual."
+policy:
+  allow_implicit_invocation: false

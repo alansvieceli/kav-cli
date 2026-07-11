@@ -4,9 +4,9 @@ Instruções para qualquer agente de IA (Claude Code, Codex, Cursor, etc.) traba
 
 ## O que é este projeto
 
-`kav-cli` é uma CLI Node.js (comando `kav`) que instala comandos manuais de
-desenvolvimento assistido por IA em outros projetos, com suporte a Claude
-Code, Cursor e Codex.
+`kav-cli` é uma CLI Node.js interativa (comando `kav`) que instala e atualiza
+comandos manuais e custom agents em outros projetos, com suporte a Claude Code,
+Cursor e Codex.
 
 ## Stack
 

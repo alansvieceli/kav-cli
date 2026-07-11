@@ -1,0 +1,6 @@
+interface:
+  display_name: "Code Audit"
+  short_description: "Auditoria manual com três subagents"
+  default_prompt: "Use $kav-code-audit para auditar explicitamente o projeto inteiro."
+policy:
+  allow_implicit_invocation: false
