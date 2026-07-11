@@ -92,6 +92,41 @@ test("install only copies templates for the selected tools", () => {
 		assert.ok(!existsSync(join(target, ".cursor")));
 		assert.ok(!existsSync(join(target, ".agents", "skills")));
 		assert.ok(!existsSync(join(target, ".codex")));
+
+		const gitignore = readFileSync(join(target, ".gitignore"), "utf8");
+		assert.match(gitignore, /\/\.claude\/commands\//);
+		assert.doesNotMatch(gitignore, /\.cursor/);
+		assert.doesNotMatch(gitignore, /\.codex/);
+		assert.doesNotMatch(gitignore, /\.agents\/skills/);
+	} finally {
+		rmSync(target, { recursive: true, force: true });
+	}
+});
+
+test("install adds the header comment to gitignore entries left by an older run", () => {
+	const target = mkdtempSync(join(tmpdir(), "kav-cli-"));
+	try {
+		writeFileSync(
+			join(target, ".gitignore"),
+			[
+				"node_modules/",
+				"/.kav/prompts/",
+				"/.kav/agents/",
+				"/.claude/commands/",
+				"/.claude/agents/",
+				"/.cursor/commands/",
+				"/.cursor/agents/",
+				"/.agents/skills/",
+				"/.codex/agents/",
+				"",
+			].join("\n"),
+		);
+
+		installTemplates(templatesRoot, target, allTools);
+
+		const gitignore = readFileSync(join(target, ".gitignore"), "utf8");
+		assert.match(gitignore, /# gerenciado pelo kav-cli/);
+		assert.equal(gitignore.match(/\/\.kav\/prompts\//g)?.length, 1);
 	} finally {
 		rmSync(target, { recursive: true, force: true });
 	}

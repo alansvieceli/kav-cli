@@ -1,7 +1,7 @@
 # kav-cli
 
-CLI para instalar uma SDLC (ciclo de desenvolvimento) voltada a
-desenvolvimento assistido por IA.
+CLI que instala comandos e agents de desenvolvimento assistido por IA
+(Claude Code, Codex, Cursor).
 
 ## Instalação
 

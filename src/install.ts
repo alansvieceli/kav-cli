@@ -39,17 +39,6 @@ const TEMPLATE_MAPPINGS: {
 	{ source: "codex/agents", destination: ".codex/agents", tool: "codex" },
 ];
 
-const IGNORE_ENTRIES = [
-	"/.kav/prompts/",
-	"/.kav/agents/",
-	"/.claude/commands/",
-	"/.claude/agents/",
-	"/.cursor/commands/",
-	"/.cursor/agents/",
-	"/.agents/skills/",
-	"/.codex/agents/",
-];
-
 export type Counts = { copied: number; updated: number };
 
 function copyDirectory(
@@ -70,20 +59,34 @@ function copyDirectory(
 	}
 }
 
-function updateGitignore(target: string, counts: Counts): void {
+const GITIGNORE_HEADER = "# gerenciado pelo kav-cli";
+
+function updateGitignore(target: string, tools: Tool[], counts: Counts): void {
 	const path = join(target, ".gitignore");
 	const exists = existsSync(path);
 	const current = exists ? readFileSync(path, "utf8") : "";
-	const lines = new Set(current.split(/\r?\n/));
-	const missing = IGNORE_ENTRIES.filter((entry) => !lines.has(entry));
-	if (missing.length === 0) return;
+	const lines = current.split(/\r?\n/);
+	if (lines.at(-1) === "") lines.pop();
 
-	const separator = current.length > 0 && !current.endsWith("\n") ? "\n" : "";
-	const blank = current.length > 0 ? "\n" : "";
-	writeFileSync(
-		path,
-		`${current}${separator}${blank}# gerenciado pelo kav-cli\n${missing.join("\n")}\n`,
-	);
+	const entries = TEMPLATE_MAPPINGS.filter(
+		(mapping) => !mapping.tool || tools.includes(mapping.tool),
+	).map((mapping) => `/${mapping.destination}/`);
+	const lineSet = new Set(lines);
+	const missing = entries.filter((entry) => !lineSet.has(entry));
+	const hasHeader = lineSet.has(GITIGNORE_HEADER);
+	if (missing.length === 0 && hasHeader) return;
+
+	if (!hasHeader) {
+		const firstManagedIndex = lines.findIndex((line) => entries.includes(line));
+		lines.splice(
+			firstManagedIndex >= 0 ? firstManagedIndex : lines.length,
+			0,
+			GITIGNORE_HEADER,
+		);
+	}
+	lines.push(...missing);
+
+	writeFileSync(path, `${lines.join("\n")}\n`);
 	counts[exists ? "updated" : "copied"]++;
 }
 
@@ -102,6 +105,6 @@ export function installTemplates(
 			counts,
 		);
 	}
-	updateGitignore(target, counts);
+	updateGitignore(target, tools, counts);
 	return counts;
 }
