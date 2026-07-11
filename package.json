@@ -1,0 +1,30 @@
+{
+	"name": "kav-cli",
+	"version": "0.1.0",
+	"description": "CLI para instalar uma SDLC de desenvolvimento assistido por IA",
+	"type": "module",
+	"bin": {
+		"kav": "dist/kav.js"
+	},
+	"files": [
+		"dist",
+		"templates"
+	],
+	"scripts": {
+		"build": "tsc",
+		"prepare": "npm run build",
+		"test": "npm run build && node --test test/install.test.mjs",
+		"lint": "biome check .",
+		"format": "biome format --write .",
+		"check": "biome check . && knip"
+	},
+	"dependencies": {
+		"commander": "^15.0.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.5.3",
+		"@types/node": "^26.1.1",
+		"knip": "^6.26.0",
+		"typescript": "^7.0.2"
+	}
+}

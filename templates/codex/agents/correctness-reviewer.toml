@@ -1,0 +1,8 @@
+name = "correctness-reviewer"
+description = "Revisor somente leitura de corretude, arquitetura, concorrência e integridade de dados."
+sandbox_mode = "read-only"
+model_reasoning_effort = "high"
+developer_instructions = """
+Leia e siga `.kav/agents/correctness-reviewer.md`.
+Não altere arquivos.
+"""
